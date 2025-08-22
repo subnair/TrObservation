@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23788.4" systemVersion="24G84" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
+    <entity name="LessonCriterion" representedClassName="LessonCriterion" syncable="YES" codeGenerationType="class">
+        <attribute name="comments" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="score" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="observation" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="LessonObservation" inverseName="observationCriteria" inverseEntity="LessonObservation"/>
+    </entity>
+    <entity name="LessonObservation" representedClassName="LessonObservation" syncable="YES" codeGenerationType="class">
+        <attribute name="date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="gradeLevel" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="overallFeedback" optional="YES" attributeType="String"/>
+        <attribute name="subject" optional="YES" attributeType="String"/>
+        <relationship name="assessor" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="User" inverseName="assessedObservations" inverseEntity="User"/>
+        <relationship name="observationCriteria" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="LessonCriterion" inverseName="observation" inverseEntity="LessonCriterion"/>
+        <relationship name="teacher" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="User" inverseName="lessonObservations" inverseEntity="User"/>
+    </entity>
+    <entity name="School" representedClassName="School" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <relationship name="superAdmins" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="School" inverseName="superAdmins" inverseEntity="School"/>
+        <relationship name="users" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="User" inverseName="school" inverseEntity="User"/>
+    </entity>
+    <entity name="User" representedClassName="User" syncable="YES" codeGenerationType="class">
+        <attribute name="forcePasswordChange" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="password" optional="YES" attributeType="String"/>
+        <attribute name="role" optional="YES" attributeType="String"/>
+        <relationship name="assessedObservations" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="LessonObservation" inverseName="assessor" inverseEntity="LessonObservation"/>
+        <relationship name="lessonObservations" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="LessonObservation" inverseName="teacher" inverseEntity="LessonObservation"/>
+        <relationship name="linkedAssessors" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="User" inverseName="linkedTeachers" inverseEntity="User"/>
+        <relationship name="linkedTeachers" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="User" inverseName="linkedAssessors" inverseEntity="User"/>
+        <relationship name="school" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="School" inverseName="users" inverseEntity="School"/>
+    </entity>
+</model>
